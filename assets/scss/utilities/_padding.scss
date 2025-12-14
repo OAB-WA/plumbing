@@ -1,0 +1,36 @@
+/*======================  ↕️  4.5. Padding ======================*/
+@use "sass:map";
+@use '../core/functions' as fn;
+@use '../base/variables' as vars;
+
+$paddingSizes: 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 28, 30, 32, 36, 40, 42, 48, 50, 60, 72, 80, 100;
+$breakpoint-xl: map.get(vars.$breakpoints, xl);;
+$breakpoint-lg: map.get(vars.$breakpoints, xl);
+$breakpoint-md: map.get(vars.$breakpoints, md);
+
+@each $size in $paddingSizes {
+  $remValue: fn.toRem($size);
+  $name: "#{$size}px";
+
+  // Default (all screen sizes)
+  .p-#{$name}  { padding: $remValue !important; }
+  .py-#{$name} { padding-top: $remValue !important; padding-bottom: $remValue !important; }
+  .pt-#{$name} { padding-top: $remValue !important; }
+  .pb-#{$name} { padding-bottom: $remValue !important; }
+  .ps-#{$name} { padding-left: $remValue !important; }
+  .pe-#{$name} { padding-right: $remValue !important; }
+  .px-#{$name} { padding-left: $remValue !important; padding-right: $remValue !important; }
+
+  // XLarge screens only
+  @media (min-width: #{ $breakpoint-xl }) {
+    .p-xl-#{$name} { padding: $remValue !important; }
+    .pt-xl-#{$name} { padding-top: $remValue !important; }
+    .pb-xl-#{$name} { padding-bottom: $remValue !important; }
+    .ps-xl-#{$name} { padding-left: $remValue !important; }
+    .pe-xl-#{$name} { padding-right: $remValue !important; }
+    .px-xl-#{$name} { padding-left: $remValue !important; padding-right: $remValue !important; }
+  }
+  @media (min-width: #{ $breakpoint-md }) {
+    .p-md-#{$name} { padding: $remValue !important; }
+  }
+}

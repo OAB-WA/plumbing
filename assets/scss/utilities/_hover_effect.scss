@@ -1,0 +1,36 @@
+/*======================  🖱️  4.15. Hover Effects ======================*/
+@use '../core/mixins';
+.hover-scale {
+  overflow: hidden;
+  img {
+    transition: 0.5s ease-in-out;
+  }
+  &:hover > img {
+    transform: scale(1.1) rotate(2deg) translateY(-10px);
+  }
+}
+
+@include mixins.respond-above(lg) {
+  .hover-opacity {
+    &-element {
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.5s ease-in-out;
+      pointer-events: none;
+    }
+
+    &-trigger:hover {
+      .hover-opacity-element {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+    }
+  }
+}
+
+.hover-ls-0_5px {
+  &:hover {
+    letter-spacing: 0.5px;
+  }
+}

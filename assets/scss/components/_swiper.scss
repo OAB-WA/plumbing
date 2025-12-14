@@ -1,0 +1,186 @@
+/*======================  📸 3.11. Swiper ======================*/
+
+:root  {
+  --swiper-pagination-right: 24px;
+  --swiper-pagination-color: var(--brand-color);
+  --swiper-navigation-size: 20px;
+  --swiper-pagination-bullet-vertical-gap: 16px;
+  --swiper-pagination-bullet-horizontal-gap: 7px;
+  --swiper-navigation-sides-offset: 24px; 
+  --swiper-navigation-color: rgba(var(--dark-color-rgb), 0.4) !important;
+}
+
+.swiper-hero,
+.swiper-slide {
+  height: auto !important;
+}
+
+.swiper-container-wrapper {
+  margin: -20px;
+  overflow: hidden;
+  padding: 20px;
+
+  .swiper {
+    overflow: visible;
+  }
+
+  .swiper-pagination {
+    position: relative;
+    margin-top: 38px;
+    --swiper-pagination-bottom: 0;
+  }
+}
+
+/*-------------------------------------------------
+  Swiper Pagination
+--------------------------------------------------*/
+.swiper-pagination-bullet {
+  cursor: pointer;
+
+  &-active {
+    color: var(--brand-color) !important;
+  }
+}
+
+.bg-dark .swiper-pagination-bullet,
+.swiper-pagination-bullet.is-dark {
+  color: var(--white-color);
+  opacity: 1;
+}
+
+
+
+/*-------------------------------------------------
+  Swiper Navigation Buttons
+--------------------------------------------------*/
+.swiper-button-prev,
+.swiper-button-next {
+  background-color: var(--swiper-navigation-color);
+}
+
+/*-------------------------------------------------
+  Swiper Circle Pagination Style
+--------------------------------------------------*/
+.circle-style {
+  // position: relative;
+  &:before, &:after {
+    content: '';
+    position: absolute;
+    width: 3px;
+    height: 77px;
+    left: 14px;
+    margin-left: -1px;
+  }
+  .swiper-pagination-bullet {
+    width: 26px;
+    height: 26px;
+    background-color: transparent;
+    position: relative;
+    text-align: center;
+    transform: scale(0.96);
+    transition: all 0.5s;
+
+    &::before {
+      content: '';
+      width: 14px;
+      height: 14px;
+      background-color: currentColor;
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    &.swiper-pagination-bullet-active {
+      transform: scale(1.2);
+      border: 1px solid currentColor;
+    }
+  }
+}
+.swiper-hero {
+  .circle-style {
+    &:before {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, #fff 100%);
+      bottom: 100%;
+    }
+    &:after {
+      background: linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0%, #fff 100%);
+      top: 100%;
+    }
+  }
+  
+}
+
+
+/*-------------------------------------------------
+  Swiper Pill Pagination Style
+--------------------------------------------------*/
+.pill-style {
+  .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+  }
+
+  .swiper-pagination-bullet-active {
+    width: 24px;
+  }
+}
+
+/*-------------------------------------------------
+  Swiper Custom Hero Navigation Buttons
+--------------------------------------------------*/
+.swiper-hero-btn-prev,
+.swiper-hero-btn-next {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  margin-top: -135px;
+}
+
+.swiper-hero-btn-prev {
+  width: 0;
+  height: 0;
+  border-top: 100px solid transparent;
+  border-bottom: 100px solid transparent;
+  border-left: 70px solid var(--brand-color);
+}
+
+/*-------------------------------------------------
+  Swiper Custom Animations for Active Slide Elements
+--------------------------------------------------*/
+.swiper-slide-active {
+  .animated-fade-right {
+    animation: fadeRight 0.8s ease forwards;
+  }
+
+  .animated-fade-left {
+    animation: fadeLeft 0.8s ease forwards;
+  }
+
+  .animated-fade-up {
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .animated-fade-down {
+    animation: fadeDown 0.8s ease forwards;
+  }
+
+  .animated-bounce-left {
+    animation: bounceInLeft 1s ease forwards;
+  }
+
+  .animated-bounce-right {
+    animation: bounceInRight 1s ease forwards;
+  }
+
+  .animated-bounce-up {
+    animation: bounceInUp 1s ease forwards;
+  }
+
+  .animated-bounce-down {
+    animation: bounceInDown 1s ease forwards;
+  }
+}

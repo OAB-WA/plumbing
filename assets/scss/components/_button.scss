@@ -1,0 +1,150 @@
+/*====================== 🔘 3.3. Button ======================*/
+@use '../base/variables' as vars;
+$btn-scroll-size: 46px;
+
+@mixin ripple-effect($color: #fff, $opacity: 0.6) {
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 100%;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 0 rgba($color, $opacity);
+    animation: ripple 1.5s infinite;
+  }
+}
+
+button {
+  border: 0;
+  background: transparent;
+}
+
+.btn,
+.form-control {
+  border-radius: var(--bs-border-radius);
+  padding: 0.8rem 1rem;
+}
+
+.btn-sm {
+  padding: 0.4rem 0.75rem;
+}
+
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: var(--heading-font-weight);
+  text-transform: uppercase;
+
+  &-primary,
+  &:focus-visible {
+    background-color: var(--brand-color);
+    border-color: var(--brand-color);
+
+    &:hover {
+      background-color: var(--brand-color-light-5);
+      border-color: var(--brand-color-light-5);
+    }
+
+    &.active,
+    &:active,
+    &:focus {
+      background-color: var(--brand-color-light-10) !important;
+      border-color: var(--brand-color-light-10) !important;
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 0.25rem rgba(var(--brand-color-rgb), 0.5);
+    }
+  }
+
+  &-light {
+    background-color: var(--light-color);
+  }
+
+  &-dark {
+    background-color: var(--brand-color-1);
+    border-color:var(--brand-color-1);
+  }
+
+  &-video-popup {
+    transition: all 0.5s ease;
+  }
+
+  &.ripple {
+    @include ripple-effect();
+  }
+}
+
+
+.rounded-circle.ripple {
+  &::before,
+  &::after {
+    border-radius: 50%;
+  }
+}
+
+/*-------------------------------------------------
+  Scroll-to-Top Button
+--------------------------------------------------*/
+.btn-scroll-top {
+  position: fixed;
+  bottom: 58px;
+  right: 78px;
+  width: $btn-scroll-size;
+  height: $btn-scroll-size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: $btn-scroll-size;
+  text-align: center;
+  background: var(--white-color);
+  color: var(--white-color);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: all 0.2s linear;
+
+  &.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .progress-ring {
+    position: absolute;
+    transform: rotate(-90deg);
+
+    &-bg {
+      fill: none;
+      stroke: var(--border-color);
+      stroke-width: 2;
+    }
+
+    &-circle {
+      fill: none;
+      stroke: var(--brand-color);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 0;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.2s linear;
+    }
+  }
+
+  .arrow {
+    position: relative;
+    z-index: 1;
+    color: var(--brand-color);
+    font-size: 16px;
+    pointer-events: none;
+  }
+}

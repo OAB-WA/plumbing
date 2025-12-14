@@ -1,0 +1,94 @@
+/*======================  🕶️ 3.7. Overlay ======================*/
+@use '../core/mixins';
+
+%linear-overlay {
+  position: relative;
+  z-index: 1;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;  // shorthand for top:0; left:0; right:0; bottom:0;
+    z-index: -1;
+  }
+}
+
+@mixin dark-gradient($direction) {
+  background-image: linear-gradient(
+    $direction,
+    rgba(var(--dark-color-rgb), 0.86) 0%,
+    rgba(var(--dark-color-rgb), 0.7) 40%,
+    rgba(var(--dark-color-rgb), 0.3) 52%,
+    rgba(var(--dark-color-rgb), 0.1) 60%,
+     rgba(var(--dark-color-rgb), 0.0) 100%
+  );
+  backdrop-filter: blur(0px);
+}
+
+@mixin dark-gradient-sm($direction) {
+  background-image: linear-gradient(
+    $direction,
+    rgba(var(--dark-color-rgb), 0.9) 0%,
+    rgba(var(--dark-color-rgb), 0.7) 100%
+  );
+}
+
+/* Overlay Variations */
+
+.overlay {
+  &-dark {
+    @extend %linear-overlay;
+
+    &::before {
+      background-color: rgba(var(--dark-color-rgb), 0.65);
+    }
+  }
+
+  &-primary {
+    @extend %linear-overlay;
+
+    &::before {
+      background-color: rgba(var(--brand-color-rgb), 0.95);
+    }
+  }
+
+  &-linear {
+    &-left-dark {
+      @extend %linear-overlay;
+
+      &::before {
+        @include dark-gradient(to right);
+      }
+    }
+
+    &-right-dark {
+      @extend %linear-overlay;
+
+      &::before {
+        @include dark-gradient(to left);
+      }
+    }
+  }
+}
+
+@include mixins.respond-below(lg) {
+  .overlay {
+    &-linear {
+      &-left-dark {
+        @extend %linear-overlay;
+
+        &::before {
+          @include dark-gradient-sm(to right);
+        }
+      }
+
+      &-right-dark {
+        @extend %linear-overlay;
+
+        &::before {
+          @include dark-gradient-sm(to left);
+        }
+      }
+    }
+  }
+}

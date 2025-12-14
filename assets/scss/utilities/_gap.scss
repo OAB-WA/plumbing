@@ -1,0 +1,21 @@
+/*======================  🧮  4.7. Gap ======================*/
+
+@use '../core/functions' as fn;
+
+$sizes: 2, 4, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 48, 50, 54, 56, 58, 60, 64, 70, 80, 90, 100, 120, 150, 180, 240;
+
+@each $size in $sizes {
+  $remValue: fn.toRem($size * 1px);
+
+  .gap-#{$size}px {
+    gap: $remValue !important;
+  }
+
+  .gap-y-#{$size}px {
+    row-gap: $remValue !important;
+  }
+
+  .gap-x-#{$size}px {
+    column-gap: $remValue !important;
+  }
+}

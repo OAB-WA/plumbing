@@ -1,0 +1,11 @@
+@use "sass:math";
+
+// Convert px to rem, works with positive and negative values
+@function toRem($px, $base: 16px) {
+  // Ensure both have units
+  $px-num: if(math.unit($px) == "", $px * 1px, $px);
+  $base-num: if(math.unit($base) == "", $base * 1px, $base);
+
+  // Divide numbers safely
+  @return math.div($px-num, $base-num) * 1rem;
+}

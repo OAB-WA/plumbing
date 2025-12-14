@@ -1,0 +1,61 @@
+/*!======================  ♻️ 1.2. Reset ======================*/
+
+/* ---------------------------------
+   Base Elements
+---------------------------------- */
+body, html {
+  overflow-x: hidden;
+}
+
+body {
+  word-break: break-word;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--body-font-family);
+  color: var(--text-color);
+}
+
+:root {
+  scroll-behavior: inherit;
+  font-size: var(--body-font-size);
+}
+
+/* ---------------------------------
+   Media Elements
+---------------------------------- */
+img {
+  max-width: 100%;
+}
+
+/* ---------------------------------
+   Links
+---------------------------------- */
+a {
+  color: var(--dark-color);
+  transition: 0.5s;
+  text-decoration: none;
+  outline: 0 !important;
+  cursor: pointer;
+
+  &:hover,
+  &:focus {
+    text-decoration: none;
+  }
+}
+
+/* ---------------------------------
+   Focus States
+---------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--brand-color);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------
+   Common Components
+---------------------------------- */
+.btn,
+.nav-link {
+  font-family: var(--heading-font-family);
+}

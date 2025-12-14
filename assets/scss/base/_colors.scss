@@ -1,0 +1,53 @@
+/*!======================  🎨 1.4. Colors ======================*/
+
+/* ---------------------------------
+   Background Colors
+---------------------------------- */
+$bg-colors: (
+  "brand": var(--brand-color),
+  "brand-1": var(--brand-color-1),
+  "brand-rgb-10": rgba(var(--brand-color-rgb), 0.1),
+  "dark": var(--dark-color),
+  "darker": rgba(0, 0, 0, 0.1),
+  "dark-rgb-30": rgba(var(--dark-color-rgb), 0.3),
+  "dark-rgb-50": rgba(var(--dark-color-rgb), 0.5),
+  "dark-rgb-80": rgba(var(--dark-color-rgb), 0.8),
+  "white-rgb-10": rgba(var(--white-color-rgb), 0.1),
+  "white-rgb-30": rgba(var(--white-color-rgb), 0.3),
+);
+
+@each $name, $value in $bg-colors {
+  .bg-#{$name} {
+    background-color: #{$value};
+  }
+}
+
+/* ---------------------------------
+   Text Colors
+---------------------------------- */
+.text-light {
+  color: rgba(var(--white-color-rgb), 0.9);
+}
+
+.text-brand-1 {
+  color: var(--brand-color-1);
+}
+
+
+/* ---------------------------------
+   Hover Colors
+---------------------------------- */
+$hover-colors: (
+  "primary": var(--brand-color),
+  "dark": var(--dark-color),
+  "white": var(--white-color),
+);
+
+@each $name, $value in $hover-colors {
+  .hover-bg-#{$name}:hover {
+    background-color: #{$value} !important;
+  }
+  .hover-text-#{$name}:hover {
+    color: #{$value} !important;
+  }
+}

@@ -1,0 +1,11 @@
+/*======================  🖼️ 3.4. Form ======================*/
+
+input:focus, 
+textarea:focus, 
+select:focus,
+.form-control:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: var(--border-color);   
+  transition: border-color 0.3s ease;
+}

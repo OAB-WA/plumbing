@@ -1,0 +1,42 @@
+@use 'sass:map';
+@use 'sass:math';
+@use '../base/variables' as vars;
+
+@mixin respond-above($breakpoint) {
+  $value: map.get(vars.$breakpoints, $breakpoint);
+
+  @if $value {
+    @media (min-width: #{$value}) {
+      @content;
+    }
+  } @else {
+    @error "Unknown breakpoint: #{$breakpoint}";
+  }
+}
+
+@mixin respond-below($breakpoint) {
+  $value: map.get(vars.$breakpoints, $breakpoint);
+
+  @if $value {
+    // Subtract 0.02px to prevent overlap with min-width queries
+    $max-width: if(math.unit($value) == "px", $value - 0.02px, $value);
+    @media (max-width: #{$max-width}) {
+      @content;
+    }
+  } @else {
+    @error "Unknown breakpoint: #{$breakpoint}";
+  }
+}
+
+@mixin respond-between($lower, $upper) {
+  $min: map.get(vars.$breakpoints, $lower);
+  $max: map.get(vars.$breakpoints, $upper);
+
+  @if $min and $max {
+    @media (min-width: #{$min}) and (max-width: #{$max}) {
+      @content;
+    }
+  } @else {
+    @error "Unknown breakpoint(s): #{$lower}, #{$upper}";
+  }
+}

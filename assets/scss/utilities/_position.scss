@@ -1,0 +1,51 @@
+/*======================  📍  4.2. Position ======================*/
+@use "sass:map";
+@use '../base/variables' as vars;
+
+$positions: top, right, bottom, left;
+$posValues: 0, 10, 15, 24, 30, 32, 36, 38, 40, 48, 54, 58, 60, 64, 100, 120, 140, 160;
+$breakpoint-xxxl:  map.get(vars.$breakpoints, xxxl);
+
+@each $pos in $positions {
+  @each $val in $posValues {
+    // Positive values (including 0)
+    .#{$pos}-#{$val}#{if($val == 0, '', 'px')} {
+      #{$pos}: #{if($val == 0, 0, $val + px)};
+    }
+
+    // Negative values (skip 0)
+    @if $val != 0 {
+      .#{$pos}-minus-#{$val}px {
+        #{$pos}: -#{$val}px;
+      }
+    }
+  }
+}
+
+.top-auto {
+  top: auto;
+}
+
+// Center utilities with translate for perfect centering
+.center {
+  &-x {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  &-y {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  &-xy {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+
+@media (min-width: #{ $breakpoint-xxxl }) {
+  .left-xxxl-4per { left: 4% !important; }
+}

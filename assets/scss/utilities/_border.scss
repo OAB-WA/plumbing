@@ -1,0 +1,50 @@
+/*======================  📦  4.6. Border ======================*/
+
+.border {
+  &-dark {
+    border-color: var(--border-dark-color);
+  }
+  &-brand-1 {
+    border-color: var(--brand-color-1) !important;
+  }
+
+  &-transparent {
+    border-color: transparent;
+  }
+
+  &-10px {
+    border-width: 10px !important;
+  }
+
+  &-dashed {
+    border-style: dashed !important;
+  }
+
+  &-top-dashed {
+    border-top-style: dashed !important;
+  }
+
+  &-offset {
+    outline: 1px solid var(--brand-color);
+    outline-offset: 4px;
+    margin: 5px;
+  }
+
+  &-radius-drop {
+    border-radius: 0% 50% 50% 50%;
+  }
+  
+}
+
+/*--------------------------------------*\
+  🌙 Dark Context Overrides
+\*--------------------------------------*/
+.bg-dark {
+  .border-light {
+    border-color: var(--border-dark-color) !important;
+  }
+}
+
+.border-light {
+  border-color: rgba(var(--white-color-rgb), 0.25) !important;
+}

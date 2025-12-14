@@ -1,0 +1,102 @@
+/*====================== 🧾 3.12. Section ======================*/
+@use "sass:list";
+@use "../core/functions" as fn;
+@use "../core/mixins";
+
+/* ---------------------------------
+   Section Title
+---------------------------------- */
+.section-title {
+  max-width: 680px;
+
+  .sub-title {
+    font-size: fn.toRem(17px);
+    font-weight: var(--section-title-font-weight);
+    text-transform: uppercase;
+    margin-bottom: fn.toRem(12px);
+    color: var(--brand-color);
+    letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    &::before {
+      content: "\e32a";
+      font-family: "Phosphor-Bold" !important;
+    }
+  }
+
+  .title {
+    text-transform: capitalize;
+    font-weight: var(--section-title-font-weight);
+
+    .text-focused {
+      color: var(--brand-color);
+    }
+  }
+
+  &-centered {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+
+    .sub-title::after {
+      content: "\e32a";
+      font-family: "Phosphor-Bold" !important;
+    }
+  }
+}
+
+/* ---------------------------------
+   Description
+---------------------------------- */
+.description {
+  font-size: fn.toRem(17px);
+}
+
+/* ---------------------------------
+   Responsive: Centered Title (Small Screens)
+---------------------------------- */
+@include mixins.respond-below(md) {
+  .section-title-sm-centered {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+
+    .sub-title::after {
+      content: "\e32a";
+      font-family: "Phosphor-Bold" !important;
+    }
+  }
+}
+
+/* ---------------------------------
+   Section Spacing Sizes
+---------------------------------- */
+$section-sizes: (
+  xs: (1.75rem, "1.364rem + 3.636vw", 2.5rem),
+  sm: (2.5rem, "1.364rem + 3.636vw", 3.5rem),
+  md: (2.5rem, "1.364rem + 3.636vw", 5rem),
+  lg: (3.75rem, "2.273rem + 4.545vw", 7.5rem),
+  xl: (5rem, "2.841rem + 8.864vw", 11.35rem),
+  xxl: (6.25rem, "3.409rem + 11.591vw", 12.75rem)
+);
+
+@each $key, $values in $section-sizes {
+  $min: list.nth($values, 1);
+  $mid: list.nth($values, 2);
+  $max: list.nth($values, 3);
+
+  .section-#{$key} {
+    padding-top: clamp(#{$min}, #{$mid}, #{$max});
+    padding-bottom: clamp(#{$min}, #{$mid}, #{$max});
+  }
+
+  .section-top-#{$key} {
+    padding-top: clamp(#{$min}, #{$mid}, #{$max});
+  }
+
+  .section-bottom-#{$key} {
+    padding-bottom: clamp(#{$min}, #{$mid}, #{$max});
+  }
+}

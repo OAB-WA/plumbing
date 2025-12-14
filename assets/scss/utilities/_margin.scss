@@ -1,0 +1,35 @@
+/*======================  ↔️  4.4. Margin ======================*/
+@use "sass:map";
+@use '../core/functions' as fn;
+@use '../base/variables' as vars;
+
+$marginSizes: 8, 10, 12, 16, 18, 20, 24, 28, 30, 32, 36, 40, 42, 48, 54, 58, 60, 70, 100; 
+$breakpoint-xl: map.get(vars.$breakpoints, xl);
+
+@each $size in $marginSizes {
+  $remValue: fn.toRem($size);
+  $name: "#{$size}px";
+
+  // Positive margins
+  .m-#{$name}  { margin: $remValue; }
+  .my-#{$name} { margin-top: $remValue; margin-bottom: $remValue; }
+  .mt-#{$name} { margin-top: $remValue; }
+  .mb-#{$name} { margin-bottom: $remValue; }
+  .ms-#{$name} { margin-left: $remValue; }
+  .me-#{$name} { margin-right: $remValue; }
+  .mx-#{$name} { margin-left: $remValue; margin-right: $remValue; }
+
+  // Negative margins
+  .m-minus-#{$name}  { margin: -#{$remValue}; }
+  .my-minus-#{$name} { margin-top: -#{$remValue}; margin-bottom: -#{$remValue}; }
+  .mt-minus-#{$name} { margin-top: -#{$remValue}; }
+  .mb-minus-#{$name} { margin-bottom: -#{$remValue}; }
+  .ms-minus-#{$name} { margin-left: -#{$remValue}; }
+  .me-minus-#{$name} { margin-right: -#{$remValue}; }
+  .mx-minus-#{$name} { margin-left: -#{$remValue}; margin-right: -#{$remValue}; }
+}
+@media (min-width: #{ $breakpoint-xl }) {
+  .ms-xl-minus-100px { margin-left: -100px; }
+  .me-xl-minus-100px { margin-right: -100px; }
+  .mt-xl-minus-100px { margin-top: -100px; }
+}

@@ -1,0 +1,16 @@
+/*======================  📊 3.5. Progress Bar ======================*/
+
+.progress,
+.progress-stacked {
+  height: 0.5rem;
+  font-size: 0.65rem;
+  background-color: var(--bs-secondary-bg);
+  border-radius: 0;
+  overflow: hidden; 
+
+  .progress-bar {
+    width: 0;
+    background-color: var(--brand-color);
+    transition: width 1.5s ease-in-out;
+  }
+}

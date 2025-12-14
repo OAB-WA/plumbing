@@ -1,0 +1,10 @@
+/*======================  💬 3.17. Comment ======================*/
+.comment {
+    margin-top: 32px;
+    &-list {
+        .children {
+            position: relative;
+            margin-left: 48px;
+        }
+    }
+}

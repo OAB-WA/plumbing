@@ -1,0 +1,9 @@
+/*======================  🌟 3.13. Feature Item ======================*/
+.feature-with-drop-col:nth-child(2n) {
+  .drop {
+    color: var(--white-color);
+    &:before {
+      background-color: var(--brand-color-1);
+    }  
+  }
+}

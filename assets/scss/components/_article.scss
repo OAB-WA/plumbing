@@ -1,0 +1,11 @@
+/*======================  📝 3.16. Article ======================*/
+.article-list-sm {
+  .article-item-sm {
+    padding-bottom: 24px;
+  }
+
+  .article-item-sm +  .article-item-sm{
+    border-top: 1px dashed var(--border-color);
+    padding-top: 24px;
+  }
+}

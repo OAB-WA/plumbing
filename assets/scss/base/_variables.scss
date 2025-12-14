@@ -1,0 +1,131 @@
+@use "sass:map";
+@use "sass:color";
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Hind&display=swap');
+
+
+$breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 991px,
+  xl: 1200px,
+  xxl: 1400px,
+  xxxl: 1540px,
+);
+
+
+$brand-color: #F54231;
+$brand-color-1: #094f98;
+$dark-color: #063668;
+$text-color: #768492;
+$white-color: #fff;
+$light-color: #edf8fe;
+$border-color: #eee;
+$border-dark-color: rgba(255, 255, 255, 0.1);
+
+$heading-font-family: "'Bricolage Grotesque'", sans-serif;
+$body-font-family: "Hind", sans-serif;
+$heading-font-weight: 700;
+$body-font-size: 16px;
+
+/*!==============================================================================
+   📚 01. Base
+  ==============================================================================*/
+
+/*!======================  🧩 1.1. Variables ======================*/
+:root {
+  /* ---------------------------------
+     Fonts
+  ---------------------------------- */
+  --heading-font-family: #{$heading-font-family};
+  --body-font-family: #{$body-font-family};
+  --heading-font-weight: #{$heading-font-weight};
+  --section-title-font-weight: #{$heading-font-weight};
+  --body-font-size: #{$body-font-size};
+
+  /* ---------------------------------
+     Font Sizes
+  ---------------------------------- */
+  --display-one: 3rem;
+  --display-two: 2.5rem;
+  --display-three: 2.25rem;
+  --heading-one: 2rem;
+  --heading-two: 1.75rem;
+  --heading-three: 1.375rem;
+  --heading-four: 1.25rem;
+  --heading-five: 1.125rem;
+  --heading-six: 1rem;
+
+  /* ---------------------------------
+     Colors
+  ---------------------------------- */
+  --brand-color: #{$brand-color};
+  --brand-color-1: #{$brand-color-1};
+
+  --brand-color-rgb: #{color.channel($brand-color, "red", $space: rgb)},
+                    #{color.channel($brand-color, "green", $space: rgb)},
+                    #{color.channel($brand-color, "blue", $space: rgb)};
+
+  --brand-color-1-rgb: #{color.channel($brand-color-1, "red", $space: rgb)},
+                      #{color.channel($brand-color-1, "green", $space: rgb)},
+                      #{color.channel($brand-color-1, "blue", $space: rgb)};
+
+  // HSL channels
+  --brand-h: #{color.channel($brand-color, "hue", $space: hsl)};
+  --brand-s: #{color.channel($brand-color, "saturation", $space: hsl)};
+  --brand-l: #{color.channel($brand-color, "lightness", $space: hsl)};
+
+  --brand-color-light-5: hsl(var(--brand-h), var(--brand-s), calc(var(--brand-l) + 5%));
+  --brand-color-light-10: hsl(var(--brand-h), var(--brand-s), calc(var(--brand-l) + 10%));
+
+  --white-color: #{$white-color};
+  --white-color-rgb: #{color.channel($white-color, "red", $space: rgb)},
+                    #{color.channel($white-color, "green", $space: rgb)},
+                    #{color.channel($white-color, "blue", $space: rgb)};
+
+  --dark-color: #{$dark-color};
+  --dark-color-rgb: #{color.channel($dark-color, "red", $space: rgb)},
+                    #{color.channel($dark-color, "green", $space: rgb)},
+                    #{color.channel($dark-color, "blue", $space: rgb)};
+
+  --light-color: #{$light-color};
+  --light-color-rgb: #{color.channel($light-color, "red", $space: rgb)},
+                    #{color.channel($light-color, "green", $space: rgb)},
+                    #{color.channel($light-color, "blue", $space: rgb)};
+
+  --text-color: #{$text-color};
+  --border-color: #{$border-color};
+  --border-dark-color: #{$border-dark-color};
+
+  /* ---------------------------------
+     Bootstrap Overrides
+  ---------------------------------- */
+
+  --bs-border-radius: 0;
+  --bs-primary-rgb: var(--brand-color-rgb);
+  --bs-dark-rgb: var(--dark-color-rgb);
+  --bs-light-rgb: var(--light-color-rgb);
+  --bs-border-color: var(--border-color);
+
+  --bs-progress-height: 0.6rem;
+  --bs-progress-font-size: 0.75rem;
+  --bs-progress-bar-color: var(--white-color);
+  --bs-progress-bar-bg: var(--brand-color);
+}
+
+/* ---------------------------------
+     Responsive Font Sizes
+  ---------------------------------- */
+@supports (font-size: clamp(1rem, 1vw, 2rem)) {
+  :root {
+    --display-one: clamp(3rem, 1.8rem + 4vw, 4.5rem);
+    --display-two: clamp(2.45rem, 1.5rem + 3vw, 4.35rem);
+    --display-three: clamp(2.25rem, 1.4rem + 2.5vw, 3.5rem);
+
+    --heading-one: clamp(2rem, 1.4rem + 2vw, 3.125rem);
+    --heading-two: clamp(1.75rem, 1.2rem + 1.5vw, 2.55rem);
+    --heading-three: clamp(1.375rem, 1rem + 1vw, 1.625rem);
+    --heading-four: clamp(1.25rem, 0.95rem + 0.8vw, 1.5rem);
+    --heading-five: clamp(1.125rem, 0.85rem + 0.6vw, 1.25rem);
+    --heading-six: clamp(1rem, 0.875rem + 0.5vw, 1.125rem);
+  }
+}

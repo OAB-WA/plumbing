@@ -1,0 +1,58 @@
+/*======================  📏  4.3. Sizing ======================*/
+@use "sass:map";
+@use "sass:string";
+@use "sass:list";
+@use '../core/functions' as fn;
+@use '../base/variables' as vars;
+@use '../core/mixins';
+
+// ====================== 🔢 Base Size List ======================
+$wh-sizes: 24, 36, 38, 40, 42, 44, 46, 48, 52, 54, 56, 58, 60, 62, 64, 66, 68, 72, 74, 76, 78, 80, 84, 90, 96, 120, 140, 160, 200, 220, 240, 280, 340, 360, 380, 400, 480, 500, 520, 540, 560, 580, 600, 620;
+
+// ====================== 📐 Pixel-to-REM Utilities ======================
+@each $size in $wh-sizes {
+  $rem: fn.toRem($size);
+
+  .w-#{$size}px     { width: $rem; }
+  .h-#{$size}px     { height: $rem; }
+  .min-w-#{$size}px { min-width: $rem; }
+  .max-w-#{$size}px { max-width: $rem; }
+  .min-h-#{$size}px { min-height: $rem; }
+  .max-h-#{$size}px { max-height: $rem; }
+}
+
+// ====================== 📱 Responsive Pixel Sizes (lg+) ======================
+$lg-sizes: (
+  max-h-lg-580px: max-height 580px,
+  min-h-lg-580px: min-height 580px,
+  max-h-lg-48px:  max-height 48px,
+  max-w-lg-480px: max-width 480px
+);
+
+@include mixins.respond-above(lg) {
+  @each $class, $props in $lg-sizes {
+    $prop: list.nth($props, 1);
+    $val: list.nth($props, 2);
+    .#{$class} { #{$prop}: fn.toRem($val); }
+  }
+}
+
+// ====================== 📏 Percentage Widths ======================
+$percent-widths: (
+  w-86per: 86%,
+  w-96per: 96%,
+  max-w-65per: 65%
+);
+
+@each $class, $val in $percent-widths {
+  .#{$class} {
+    @if string.index($class, 'max-') {
+      max-width: $val;
+    } @else {
+      width: $val;
+    }
+  }
+}
+
+// ====================== 🎯 Special Cases ======================
+.w-fit-content { width: fit-content !important; }

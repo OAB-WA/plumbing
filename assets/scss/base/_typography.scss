@@ -1,0 +1,164 @@
+/*!======================  ✍️ 1.3. Typography ======================*/
+
+/* ---------------------------------
+   Links
+---------------------------------- */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------------------------------
+   Lists
+---------------------------------- */
+ul,
+ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* ---------------------------------
+   Headings (Default)
+---------------------------------- */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: var(--heading-font-family);
+  font-weight: var(--heading-font-weight);
+  color: var(--dark-color);
+}
+
+/* ---------------------------------
+   Headings (Dark / Primary Backgrounds)
+---------------------------------- */
+.bg-dark,
+.bg-primary {
+  h1, h2, h3, h4, h5, h6,
+  .h1, .h2, .h3, .h4, .h5, .h6,
+  &.h1, &.h2, &.h3, &.h4, &.h5, &.h6 {
+    color: var(--white-color);
+  }
+}
+
+.bg-white {
+  h1, h2, h3, h4, h5, h6,
+  .h1, .h2, .h3, .h4, .h5, .h6 {
+    color: var(--dark-color);
+  }
+}
+
+/* ---------------------------------
+   Heading Utilities
+---------------------------------- */
+.heading-font-family {
+  font-family: var(--heading-font-family);
+}
+
+.display1 { font-size: var(--display-one); }
+.display2 { font-size: var(--display-two); }
+.display3 { font-size: var(--display-three); }
+
+h1, .h1 { font-size: var(--heading-one); }
+h2, .h2 { font-size: var(--heading-two); }
+h3, .h3 { font-size: var(--heading-three); }
+h4, .h4 { font-size: var(--heading-four); }
+h5, .h5 { font-size: var(--heading-five); }
+h6, .h6 { font-size: var(--heading-six); }
+
+dt {
+  color: var(--dark-color);
+}
+
+/* ---------------------------------
+   Blockquotes
+---------------------------------- */
+blockquote {
+  padding: 30px 70px 30px 100px;
+  background-color: var(--white-color);
+  display: flex;
+  align-items: start;
+  font-family: var(--heading-font-family);
+  color: var(--dark-color);
+  position: relative;
+
+  p {
+    &:before {
+      font-family: "Phosphor-Thin" !important;
+      content: "\e660";
+      position: absolute;
+      top: 33px;
+      left: 30px;
+      font-size: 42px;
+      line-height: 54px;
+      letter-spacing: -0.02em;
+      color: var(--brand-color);
+      transform: rotate(180deg);
+    }
+  }
+
+  cite {
+    font-style: normal;
+    text-transform: uppercase;
+    font-family: var(--heading-font-family);
+
+    &:before {
+      content: "\e32a";
+      font-family: Phosphor-Bold !important;
+      font-size: 16px;
+      margin-right: 5px;
+    }
+  }
+}
+
+/* ---------------------------------
+   List with Check Icons
+---------------------------------- */
+.list-check {
+  li {
+    display: flex;
+    gap: 9px;
+
+    &:before {
+      font-family: "Phosphor-Fill" !important;
+      content: "\eba6";
+      color: var(--brand-color);
+    }
+  }
+}
+
+/* ---------------------------------
+   Horizontal Rule
+---------------------------------- */
+hr {
+  border-top: 1px solid var(--border-color);
+  opacity: 1;
+}
+
+.content hr {
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+  opacity: 1;
+}
+
+/* ---------------------------------
+   Sub-title After Icon
+---------------------------------- */
+.sub-title-after {
+  &:after {
+    content: "\e32a";
+    font-family: "Phosphor-Bold" !important;
+    margin-left: 5px;
+    margin-right: 16px;
+  }
+}
+
+/* ---------------------------------
+   Text Ellipsis (2 Lines)
+---------------------------------- */
+.ellipsis-2-lines {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+}

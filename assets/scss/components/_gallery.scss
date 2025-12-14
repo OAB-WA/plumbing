@@ -1,0 +1,49 @@
+/*======================  🖼️ 3.8. Gallery ======================*/
+
+@use '../core/mixins';
+
+.gallery {
+  column-gap: 2rem;
+}
+
+@include mixins.respond-above(md) {
+  .gallery {
+    column-count: 2;
+  }
+}
+@include mixins.respond-above(lg) {
+  .gallery {
+    column-count: 3;
+  }
+}
+
+
+.gallery-item {
+
+  &-description {
+    opacity: 1;
+    bottom: 0;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+  }
+}
+
+@include mixins.respond-above(lg) {
+  .gallery-item {
+    &-description {
+      bottom: -50%;
+      opacity: 0;
+      pointer-events: none;
+      transition: bottom 0.4s ease, opacity 0.4s ease;
+    }
+
+    &:hover {
+      & > .gallery-item-description {
+        bottom: 0;
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      
+    }
+  }
+}

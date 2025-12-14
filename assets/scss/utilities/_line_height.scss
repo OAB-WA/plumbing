@@ -1,0 +1,17 @@
+/*======================  📏  4.10. Line Height ======================*/
+
+$lineHeights: (
+  1: 1,
+  1_05: 1.05,
+  1_1: 1.1,
+  1_15: 1.15,
+  1_2: 1.2,
+  1_5: 1.5,
+  1_7: 1.7
+);
+
+@each $className, $value in $lineHeights {
+  .lh-#{$className} {
+    line-height: #{$value} !important;
+  }
+}

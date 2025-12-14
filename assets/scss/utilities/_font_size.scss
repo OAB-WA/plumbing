@@ -1,0 +1,19 @@
+/*======================  🔠  4.8. Font Size ======================*/
+
+@use '../core/functions' as fn;
+@use '../core/mixins';
+
+$sizes: 6,  8, 10, 12, 14, 15, 16, 17, 18, 20, 22, 24, 28, 32, 33, 38, 40, 48, 64;
+
+@each $size in $sizes {
+  .fs-#{$size}px {
+    font-size: #{$size}px !important;
+    font-size: fn.toRem($size) !important;
+  }
+}
+
+@include mixins.respond-above(lg) {
+  .fs-lg-18px {
+    font-size: 18px;
+  }
+}

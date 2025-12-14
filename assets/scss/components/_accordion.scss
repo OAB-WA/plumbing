@@ -1,0 +1,38 @@
+/*======================  📂 3.2. Accordion ======================*/
+@use 'sass:map';
+
+$accordion-colors: (
+  default-bg: var(--light-color),
+  default-color: var(--dark-color)
+);
+
+
+/*-------------------------------------------------
+  Common Accordion (No Borders)
+--------------------------------------------------*/
+.accordion-item {
+  border: 0 !important;
+}
+
+.accordion-button:not(.collapsed), .accordion-button:focus {
+  box-shadow: none !important;
+}
+/*-------------------------------------------------
+  Accordion Button Styles
+--------------------------------------------------*/
+.accordion-button {
+  background-color: map.get($accordion-colors, default-bg);
+  color: map.get($accordion-colors, default-color);
+  font-size: 20px;
+  font-weight: var(--heading-font-weight);
+  transition: all 0.3s ease;
+
+  &.collapsed {
+    margin-bottom: 20px;
+  }
+
+  &:not(.collapsed) {
+    background-color: map.get($accordion-colors, default-bg);
+    color: map.get($accordion-colors, default-color);
+  }
+}

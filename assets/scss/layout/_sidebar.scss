@@ -1,0 +1,11 @@
+/*====================== 🧭 2.3. Sidebar ======================*/
+
+.service-category-item.active > .service-category-link, .service-category-link:hover {
+    color: var(--brand-color) !important;
+}
+
+// .service-category-item.active:after {
+//     content: "\e32a";
+//     font-family: Phosphor-Bold !important;
+//     font-size: 18px;
+// }

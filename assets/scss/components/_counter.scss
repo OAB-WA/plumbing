@@ -1,0 +1,9 @@
+/*======================  🔢 3.9. Counter ======================*/
+@use '../core/mixins';
+
+.counter-item {
+    &-wrapper + &-wrapper & {
+        border-left: 1px solid rgba(var(--white-color-rgb), 0.2);
+    }
+
+}

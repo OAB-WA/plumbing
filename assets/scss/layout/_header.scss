@@ -1,0 +1,232 @@
+/*!==============================================================================
+  🧭 02. Layout
+  ==============================================================================*/
+
+/*====================== 🧱 2.1. Header ======================*/
+@use "sass:map";
+@use '../core/mixins';
+@use '../core/functions' as fn;
+@use '../base/variables' as vars;
+
+$breakpoint-lg: map.get(vars.$breakpoints, lg);
+/* ---------------------------------
+   Top Bar
+---------------------------------- */
+
+.header-info-item {
+  padding-right: 14px;
+
+  & + & {
+    border-left: 1px solid rgba(var(--white-color-rgb), 0.2);
+    padding-left: 14px;
+  }
+}
+
+$base-color: rgba(255, 255, 255, 0);
+$stripe-color: rgba(255, 255, 255, 0.03);
+$stripe-width: 7px;
+
+$base-color-1: rgba(255, 255, 255, 1);
+$stripe-color-1: rgba(255, 255, 255, 0.2);
+$stripe-width-1: 9px;
+
+.bg-stripes-light {
+  background: repeating-linear-gradient(
+    -45deg,
+    $base-color,
+    $base-color $stripe-width,
+    $stripe-color $stripe-width,
+    $stripe-color $stripe-width * 2
+  );
+  &-1 {
+     background: repeating-linear-gradient(
+      -45deg,
+      $base-color-1,
+      $base-color-1 $stripe-width-1,
+      $stripe-color-1 $stripe-width-1,
+      $stripe-color-1 $stripe-width-1 * 2
+    );
+  }
+}
+
+/* ---------------------------------
+   Main Header
+---------------------------------- */
+
+.header-main {
+  transition: 0.2s linear;
+  z-index: 100;
+  will-change: transform, opacity;
+  position: relative;
+  &.fixed-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    backdrop-filter: blur(24px);
+    animation: slideDown 0.35s ease-out;
+    box-shadow: 0 5px 16px rgba(var(--dark-color-rgb), 0.1);
+    background-color: rgba(var(--white-color-rgb), 0.9);
+  }
+}
+
+/* ---------------------------------
+   Header Background
+---------------------------------- */
+
+.navbar-logo {
+  background-color: var(--dark-color);
+  position: relative;
+  z-index: 1;
+
+  &::before {
+    content: "";
+    position: absolute;
+    display: block;
+    top: 0;
+    left: -9999999px;
+    right: 0;
+    bottom: 0;
+    background-color: var(--dark-color);
+    z-index: -1;
+  }
+}
+
+/* ---------------------------------
+   Navigation Menu
+---------------------------------- */
+
+.nav-menu {
+  column-gap: 24px;
+
+  &-item {
+    &.active > a,
+    &:hover > a {
+      color: var(--brand-color);
+    }
+  }
+
+  &-link {
+    display: block;
+    color: var(--dark-color);
+    
+    font-family: var(--heading-font-family);
+    font-weight: var(--heading-font-weight);
+    padding: 34px 12px 34px 0;
+  }
+}
+
+@include mixins.respond-above(lg) {
+  .nav-menu-link {
+    font-size: 18px;
+  }
+   
+}
+
+/* ---------------------------------
+   Submenu Parent
+---------------------------------- */
+
+.has-submenu {
+  position: relative;
+
+  .nav-menu-link.active,
+  .nav-menu-link.active::before,
+  .nav-submenu-item.active a{
+    color: var(--brand-color);
+  }
+
+  .nav-menu-link.active::before {
+    transform: translateY(-50%) rotate(180deg) !important;
+  }
+
+  &:hover,
+  &:focus-within {
+    .nav-submenu {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    > a::before {
+      transform: translateY(-50%) rotate(180deg);
+    }
+  }
+
+  > a {
+    position: relative;
+    padding-right: 20px;
+    &::before {
+      position: absolute;
+      content: "\E3D4";
+      font-family: "Phosphor" !important;
+      font-size: 14px;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      margin-left: 5px;
+      transition: 0.2s linear;
+    }
+  }
+}
+
+/* ---------------------------------
+   Submenu
+---------------------------------- */
+
+.nav-submenu {
+  position: absolute;
+  top: 100%;
+  min-width: 190px;
+  width: max-content;
+  background-color: white;
+  padding: 7px 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: 0.2s linear;
+  z-index: 99;
+  box-shadow: 
+    0 0 20px 0 rgb(0 0 0 / 0.09),
+    inset 0 4px 0 0 var(--brand-color);
+
+  @include mixins.respond-above(md) {
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
+  &-item {
+    display: block;
+    transition: 0.2s linear;
+    position: relative;
+
+    &.active .nav-submenu-link {
+      color: var(--dark-color);
+    }
+  }
+
+  &-link {
+    display: block;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-color);
+    border-radius: inherit;
+    color: var(--dark-color);
+    font-weight: var(--heading-font-weight);
+    font-family: var(--heading-font-family);
+    text-transform: capitalize;
+    position: relative;
+
+    &::before {
+      position: absolute;
+    }
+
+    &:hover {
+      color: var(--brand-color);
+    }
+  }
+
+  &-item:last-child {
+    .nav-submenu-link {
+      border-bottom: 0;
+    }
+  }
+}

@@ -1,0 +1,23 @@
+/*======================  🧭 3.10. Breadcrumbs ======================*/
+
+.breadcrumb-item {
+  & + &::before {
+    margin: 0 5px;
+  }
+}
+
+.bg-dark {
+  .breadcrumb-item {
+    color: rgba(var(--white-color-rgb), 0.8);
+
+    a {
+      &:hover {
+        color: var(--brand-color);
+      }
+    }
+
+    i {
+      color: var(--brand-color);
+    }
+  }
+}

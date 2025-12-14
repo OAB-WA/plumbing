@@ -1,0 +1,25 @@
+/*!==============================================================================
+  🧰 04. Utilities
+  ==============================================================================*/
+
+/*======================  📐  4.1. Flex Align ======================*/
+
+/* Base flex container with vertical centering */
+%flex-base {
+  display: flex;
+  align-items: center;
+}
+
+.flex-align {
+  @extend %flex-base;
+}
+
+.flex-center {
+  @extend %flex-base;
+  justify-content: center;
+}
+
+.flex-between {
+  @extend %flex-base;
+  justify-content: space-between;
+}

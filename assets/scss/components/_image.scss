@@ -1,0 +1,93 @@
+/*!==============================================================================
+  🧩 03. Components
+  ==============================================================================*/
+
+/*====================== 🖼️ 3.1. Image ======================*/
+
+@use '../core/mixins';
+
+/*-------------------------------------------------
+  Background Image Base
+--------------------------------------------------*/
+.bg-img {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  
+  &-sliced {
+    background-position: top center;
+    background-repeat: no-repeat;
+
+    &-bottom,
+    &-bottom-lg,
+    &-top {
+      position: relative;
+      z-index: 0;
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        display: block;
+        background-color: var(--white-color);
+        z-index: -1;
+        height: 60px; // default height
+      }
+    }
+
+    &-bottom::after {
+      bottom: 0;
+    }
+
+    &-bottom-lg::after {
+      bottom: 0;
+      height: 40%;
+    }
+
+    &-top::after {
+      top: 0;
+    }
+  }
+}
+
+@include mixins.respond-above(md) {
+  .bg-img {
+    background-position: center center;
+  }
+}
+
+/*-------------------------------------------------
+  Cover Image
+--------------------------------------------------*/
+.cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.object-position-top {
+  object-position: top;
+}
+
+.bg-attachment-fixed {
+  background-attachment: fixed !important;
+}
+
+/*-------------------------------------------------
+  Square pattern
+--------------------------------------------------*/
+$square-size: 12px !default;
+$square-size-lg: 12px !default;
+$grid-line-color: rgba(255, 255, 255, 0.03) !default;
+
+
+.square-pattern {
+  background-image:
+    repeating-linear-gradient(to right, $grid-line-color, $grid-line-color 1px, transparent 1px, transparent $square-size),
+    repeating-linear-gradient(to bottom, $grid-line-color, $grid-line-color 1px, transparent 1px, transparent $square-size);
+  background-repeat: repeat, repeat;
+  background-size: $square-size $square-size;
+  background-position: top left;
+}
